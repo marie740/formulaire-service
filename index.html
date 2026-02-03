@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Formulaire</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     body {
@@ -100,6 +101,33 @@
          font-weight: bold; 
          /* margin-bottom: 20px;  */
         }
+    @media (max-width: 600px) {
+  .form-container {
+    padding: 20px;
+  }
+  input, textarea {
+    font-size: 18px;
+    padding: 14px;
+  }
+  label {
+    font-size: 18px;
+  }
+  button {
+    font-size: 20px;
+    padding: 18px;
+  }
+  input[type="radio"], input[type="checkbox"] {
+    transform: scale(1.3);
+    margin-right: 8px;
+  }
+  h1, h2 {
+    font-size: 22px;
+  }
+}
+ input[type="radio"], input[type="checkbox"] {
+  transform: scale(1.3);
+  margin-right: 8px;
+}
   </style>
 </head>
 <body>
@@ -108,9 +136,9 @@
    
     <h1 class="title">
   <img src="image0.jpeg" alt="Logo du mouvement" class="logo">
-  <span>sevice d'accueil</span>
+  <span style="text-decoration: underline;">Service D'accueil</span>
 </h1>
-<h2 style="text-align: center;">Formulaire</h2>
+<h2 style="text-align: center; text-decoration: underline;">Formulaire</h2>
 
     
     <!-- Nom -->
@@ -328,3 +356,4 @@ setTimeout(() => {
 </body>
 
 </html>
+
