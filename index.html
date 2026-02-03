@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulaire</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #25D366, #128C7E);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .form-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 700px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    h1 {
+      text-align: center;
+      color: #128C7E;
+      margin-bottom: 20px;
+    }
+    .input-group {
+      margin-bottom: 15px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    .checkbox-group, .radio-group {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+      display: none;
+      margin-top: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      background: #25D366;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background: #128C7E;
+    }
+    .merci {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      background: #e6ffe6;
+      border: 1px solid #25D366;
+      border-radius: 8px;
+      color: #128C7E;
+      font-weight: bold;
+      text-align: center;
+    }
+    .title {
+  display: flex;              /* Met logo + texte sur la même ligne */
+  align-items: center;        /* Aligne verticalement */
+  justify-content: center;    /* Centre horizontalement */
+  gap: 10px;                  /* Espace entre logo et texte */
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 1rem;
+}
+
+    .alert-message {
+         background: #ffe6e6; 
+         color: #b30000; 
+          padding: 10px;  
+         border: 1px solid #b30000; 
+         border-radius: 8px; 
+         font-weight: bold; 
+         /* margin-bottom: 20px;  */
+        }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+     
+   
+    <h1 class="title">
+  <img src="image/image0.jpeg" alt="Logo du mouvement" class="logo">
+  <span>sevice d'accueil</span>
+</h1>
+<h2 style="text-align: center;">Formulaire</h2>
+
+    
+    <!-- Nom -->
+    <div class="input-group">
+      <label><i class="fa-solid fa-id-card"></i> Nom</label>
+      <input type="text" id="nom">
+      <div class="error" id="error-nom">Ce champ est obligatoire</div>
+    </div>
+
+    <!-- Prénom -->
+    <div class="input-group">
+      <label><i class="fa-solid fa-id-card-clip"></i> Prénom</label>
+      <input type="text" id="prenom">
+      <div class="error" id="error-prenom">Ce champ est obligatoire</div>
+    </div>
+
+    <!-- Groupe sanguin -->
+   <div class="input-group"> 
+  <label><i class="fa-solid fa-droplet"></i> Groupe sanguin</label>
+  <div class="radio-group"> 
+    <label><input type="radio" name="sang" value="A+"> A+</label>
+    <label><input type="radio" name="sang" value="O+"> O+</label> 
+    <label><input type="radio" name="sang" value="B+"> B+</label>
+    <label><input type="radio" name="sang" value="AB+"> AB+</label> 
+    <label><input type="radio" name="sang" value="A-"> A-</label>
+    <label><input type="radio" name="sang" value="O-"> O-</label> 
+    <label><input type="radio" name="sang" value="B-"> B-</label>
+    <label><input type="radio" name="sang" value="AB-"> AB-</label>
+    <!-- Option supplémentaire -->
+    <label><input type="radio" name="sang" value="Pas encore connu"> Pas encore connu</label>
+  </div>
+  <div class="error" id="error-sang">Veuillez choisir un groupe sanguin</div>
+</div>
+
+
+    <!-- Fiche sanitaire -->
+    <div class="input-group">
+      <label><i class="fa-solid fa-notes-medical"></i> Fiche sanitaire</label>
+      <textarea id="fiche"></textarea>
+      <div class="error" id="error-fiche">Ce champ est obligatoire</div>
+    </div>
+
+    <!-- Adresse -->
+    <div class="input-group">
+      <label><i class="fa-solid fa-location-dot"></i> Adresse</label>
+      <input type="text" id="adresse">
+      <div class="error" id="error-adresse">Ce champ est obligatoire</div>
+    </div>
+
+    <!-- Téléphone -->
+    <div class="input-group">
+      <label><i class="fa-solid fa-phone"></i> Téléphone</label>
+      <input type="text" id="telephone">
+      <div class="error" id="error-telephone">Ce champ est obligatoire</div>
+    </div>
+
+    <!-- Téléphone d'urgence -->
+    <div class="input-group">
+      <label><i class="fa-solid fa-phone-volume"></i> Téléphone d'urgence</label>
+      <input type="text" id="urgence">
+      <div class="error" id="error-urgence">Ce champ est obligatoire</div>
+    </div>
+
+    <!-- Situation matrimoniale -->
+    <div class="input-group">
+      <label><i class="fa-solid fa-heart"></i> Situation matrimoniale</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" value="Célibataire"> Célibataire</label>
+        <label><input type="checkbox" value="Marié(e)"> Marié(e)</label>
+        <label><input type="checkbox" value="Divorcé(e)"> Divorcé(e)</label>
+      </div>
+      <div class="error" id="error-matrimoniale">Veuillez cocher au moins une option</div>
+    </div>
+
+    <!-- CNI -->
+    <div class="input-group">
+      <label><i class="fa-solid fa-id-badge"></i> Numéro CNI</label>
+      <input type="text" id="cni">
+      <div class="error" id="error-cni">Ce champ est obligatoire</div>
+    </div>
+
+    <!-- Niveau d'étude -->
+    <div class="input-group">
+      <label><i class="fa-solid fa-graduation-cap"></i> Niveau d'étude</label>
+      <input type="text" id="etude">
+      <div class="error" id="error-etude">Ce champ est obligatoire</div>
+    </div>
+
+    <!-- Travail actuel -->
+    <div class="input-group">
+      <label><i class="fa-solid fa-briefcase"></i> Travail actuel</label>
+      <input type="text" id="travail">
+      <div class="error" id="error-travail">Ce champ est obligatoire</div>
+    </div>
+
+    <!-- Autorisation parentale -->
+    <div class="input-group">
+      <label><i class="fa-solid fa-user-shield"></i> Autorisation parentale</label>
+      <div class="radio-group">
+        <label><input type="radio" name="autorisation" value="Oui"> Oui</label>
+        <label><input type="radio" name="autorisation" value="Non"> Non</label>
+      </div>
+      <div class="error" id="error-autorisation">Veuillez choisir une option</div>
+    </div>
+
+    <!-- Respect du règlement -->
+    <div class="input-group">
+      <label><i class="fa-solid fa-scale-balanced"></i> Respect du règlement</label>
+      <div class="radio-group">
+        <label><input type="radio" name="reglement" value="Oui"> Oui</label>
+        <label><input type="radio" name="reglement" value="Non"> Non</label>
+      </div>
+      <div class="error" id="error-reglement">Veuillez choisir une option</div>
+    </div>
+     <!-- Message réservé aux membres --> 
+       <marquee behavior="" direction=""><div class="alert-message"> ⚠️ Ce formulaire est réservé uniquement aux membres du service. </div></marquee>
+    <!-- Bouton envoyer -->
+    <button onclick="envoyerWhatsApp()"> Envoyer</button>
+
+    <!-- Message de remerciement -->
+    <div id="merci" class="merci">
+      ✅ Merci pour votre inscription ! Vos informations ont été envoyées avec succès.
+    </div>
+  </div>
+<script>
+  function envoyerWhatsApp() {
+    let numero = "221784650479"; // Ton numéro WhatsApp
+
+    // Réinitialiser les erreurs
+    document.querySelectorAll(".error").forEach(e => e.style.display = "none");
+    let valide = true;
+
+    // Vérification des champs texte
+    ["nom","prenom","telephone","urgence","adresse","fiche","cni","etude","travail"].forEach(id => {
+      if (!document.getElementById(id).value.trim()) {
+        document.getElementById("error-" + id).style.display = "block";
+        valide = false;
+      }
+    });
+
+    // Vérification des radios
+    let sang = document.querySelector('input[name="sang"]:checked');
+    if (!sang) {
+      document.getElementById("error-sang").style.display = "block";
+      valide = false;
+    }
+
+    let autorisation = document.querySelector('input[name="autorisation"]:checked');
+    if (!autorisation) {
+      document.getElementById("error-autorisation").style.display = "block";
+      valide = false;
+    }
+
+    let reglement = document.querySelector('input[name="reglement"]:checked');
+    if (!reglement) {
+      document.getElementById("error-reglement").style.display = "block";
+      valide = false;
+    }
+
+    // Vérification des checkboxes (situation matrimoniale)
+    let matrimoniale = [];
+    document.querySelectorAll('.checkbox-group input:checked').forEach(cb => {
+      matrimoniale.push(cb.value);
+    });
+    if (matrimoniale.length === 0) {
+      document.getElementById("error-matrimoniale").style.display = "block";
+      valide = false;
+    }
+
+    // Si un champ est manquant, on arrête
+    if (!valide) return;
+
+    // Construire le message
+    let message = `Formulaire:
+Nom: ${document.getElementById("nom").value}
+Prénom: ${document.getElementById("prenom").value}
+Téléphone: ${document.getElementById("telephone").value}
+Téléphone d'urgence: ${document.getElementById("urgence").value}
+Adresse: ${document.getElementById("adresse").value}
+Groupe sanguin: ${sang.value}
+Fiche sanitaire: ${document.getElementById("fiche").value}
+Situation matrimoniale: ${matrimoniale.join(", ")}
+CNI: ${document.getElementById("cni").value}
+Niveau d'étude: ${document.getElementById("etude").value}
+Travail actuel: ${document.getElementById("travail").value}
+Autorisation parentale: ${autorisation.value}
+Respect du règlement: ${reglement.value}`;
+
+    // Lien WhatsApp
+    let url = `https://wa.me/${numero}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank");
+
+    // Message de remerciement
+    document.getElementById("merci").style.display = "block";
+    // setTimeout(() => {
+    //   document.getElementById("merci").style.display = "none";
+    // }, 5000);
+    // Afficher le message
+document.getElementById("merci").style.display = "block";
+
+// Attendre 2 secondes avant d’ouvrir WhatsApp
+setTimeout(() => {
+  let url = `https://wa.me/${numero}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank");
+
+  // Cacher le message après 5 secondes
+  setTimeout(() => {
+    document.getElementById("merci").style.display = "none";
+  }, 5000);
+}, 2000);
+
+  }
+</script>
+
+</body>
+</html>
